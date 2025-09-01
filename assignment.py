@@ -3,7 +3,6 @@
 # FUNCTIONS & SCOPE TASKS
 # ======================
 
-'''
 # 1
 def task1_sum_of_two_numbers(a, b):
     """
@@ -127,7 +126,6 @@ def task8_even_or_odd(n):
     return result
 
 task8_even_or_odd(13)
-'''
 
 
 # 9
@@ -138,6 +136,13 @@ def task9_count_vowels(word):
     and returns the number of vowels (a, e, i, o, u) in the word.
     Example: count_vowels("apple") → 2
     """
+    vowels = 'aeiouAEIOU'
+    count = sum(1 for char in word if char in vowels)
+    print(f'The word {word} has {count} vowels')
+    return count
+
+task9_count_vowels('mississippi')
+
 
 
 
@@ -149,6 +154,12 @@ def task10_multiply_list(numbers):
     and returns the product of all the numbers in the list.
     Example: multiply_list([1, 2, 3, 4]) → 24
     """
+    product = 1
+    for num in numbers:
+        product *= num
+    print(f'The product of {numbers} is {product}')
+    return product
+task10_multiply_list([1, 2, 3, 4])
 
 
 # 11
@@ -159,6 +170,11 @@ def task11_reverse_string(text):
     and returns the string reversed.
     Example: reverse_string("hello") → "olleh"
     """
+    reversed_text = text[::-1]
+    print(f'The reverse of "{text}" is "{reversed_text}"')
+    return reversed_text
+
+task11_reverse_string('january')
 
 
 # 12
@@ -168,6 +184,17 @@ def task12_is_prime(n):
     Write a function that accepts a number as a parameter
     and returns True if the number is prime, otherwise False.
     """
+    if n < 2:
+        print(f"{n} is not a prime number")
+        return False
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            print(f"{n} is not a prime number")
+            return False
+    print(f"{n} is a prime number")
+    return True
+task12_is_prime(7)
+task12_is_prime(10)
 
 
 # 13
@@ -179,6 +206,16 @@ def task13_scope_demo():
     create a local variable with the same name. Print both
     to show how local and global scope works.
     """
+    x = "local variable"
+
+    def inner():
+        nonlocal_x = "inner local variable"
+        print("Inside inner function:", nonlocal_x)
+
+    print("Outside inner function:", x)
+    inner()
+
+task13_scope_demo()
 
 
 # 14
@@ -189,6 +226,14 @@ def task14_sum_list(numbers):
     and returns the sum of all the elements in the list.
     Do not use Python's built-in sum() function.
     """
+    total = 0
+    for num in numbers:
+        total += num
+    print(f"The sum of {numbers} is {total}")
+    return total
+
+task14_sum_list([1, 2, 3, 4])
+task14_sum_list([10, 20, 30])
 
 
 # 15
@@ -199,6 +244,19 @@ def task15_average_of_list(numbers):
     and returns the average.
     Formula: average = sum of numbers / count of numbers
     """
+    if len(numbers) == 0:
+        print("The list is empty, cannot calculate average.")
+        return None
+    
+    total = 0
+    for num in numbers:
+	    total += num
+    average = total / len(numbers)
+    print(f'The average if {numbers} is {average}')
+    return average
+
+task15_average_of_list([1, 2, 3, 4])
+task15_average_of_list([10, 20, 30, 40])
 
 
 # 16
@@ -209,6 +267,19 @@ def task16_factorial(n):
     using a loop (not recursion).
     Example: factorial(5) → 120
     """
+    if n < 0:
+        print("Factorial is not defined for negative numbers")
+        return None
+    
+    fact = 1
+    for i in range(1, n + 1):
+        fact *= i
+    print(f"The factorial of {n} is {fact}")
+    return fact
+
+
+task16_factorial(6)
+task16_factorial(3)
 
 
 # 17
@@ -219,6 +290,14 @@ def task17_palindrome_check(word):
     A palindrome reads the same forwards and backwards.
     Example: palindrome_check("madam") → True
     """
+    cleaned = word.lower().replace(" ", "")
+    is_palindrome = cleaned == cleaned[::-1]
+    print(f"'{word}' is a palindrome? {is_palindrome}")
+    return is_palindrome
+
+
+task17_palindrome_check("madam")
+task17_palindrome_check("hello")
 
 
 # 18
@@ -229,7 +308,18 @@ def task18_convert_minutes_to_hours(minutes):
     and converts it into hours and minutes.
     Example: 130 minutes → "2 hour(s) 10 minute(s)"
     """
+    if minutes < 0:
+        print("Minutes cannot be negative.")
+        return None
 
+    hours = minutes // 60
+    remaining_minutes = minutes % 60
+    result = f"{hours} hour(s) {remaining_minutes} minute(s)"
+    print(f"{minutes} minutes = {result}")
+    return result
+
+task18_convert_minutes_to_hours(130)
+task18_convert_minutes_to_hours(45)
 
 # 19
 def task19_find_min(numbers):
@@ -239,6 +329,20 @@ def task19_find_min(numbers):
     and returns the smallest number.
     Do not use Python's built-in min() function.
     """
+    if len(numbers) == 0:
+        print("The list is empty, cannot find minimum.")
+        return None
+
+    smallest = numbers[0]
+    for num in numbers[1:]:
+        if num < smallest:
+            smallest = num
+    print(f"The smallest number in {numbers} is {smallest}")
+    return smallest
+
+task19_find_min([5, 2, 9, 1, 7])
+task19_find_min([10])
+
 
 
 # 20
@@ -248,6 +352,12 @@ def task20_simple_interest(principal, rate, time):
     Write a function that calculates simple interest.
     Formula: (principal * rate * time) / 100
     """
+    si = (principal * rate * time) / 100
+    print(f"Simple interest for P={principal}, R={rate}, T={time} is {si}")
+    return si
+
+task20_simple_interest(1000, 5, 2)
+task20_simple_interest(1500, 7.5, 3)
 
 
 # 21
@@ -259,6 +369,29 @@ def task21_calculator(a, b, operation):
     and return the result.
     Example: calculator(4, 2, "+") → 6
     """
+    if operation == "+":
+        result = a + b
+    elif operation == "-":
+        result = a - b
+    elif operation == "*":
+        result = a * b
+    elif operation == "/":
+        if b == 0:
+            print("Error: Division by zero is not allowed.")
+            return None
+        result = a / b
+    else:
+        print(f"Invalid operation '{operation}'")
+        return None
+
+    print(f"{a} {operation} {b} = {result}")
+    return result
+
+task21_calculator(4, 2, "+")
+task21_calculator(10, 5, "-")
+task21_calculator(3, 7, "*")
+task21_calculator(20, 4, "/")
+task21_calculator(5, 0, "/")
 
 
 # 22
@@ -268,6 +401,15 @@ def task22_string_length(text):
     Write a function that accepts a string
     and returns its length without using len().
     """
+    count = 0
+    for _ in text:
+        count += 1
+    print(f"The length of '{text}' is {count}")
+    return count
+
+task22_string_length("hello")
+task22_string_length("python assignment")
+
 
 
 # 23
@@ -283,6 +425,26 @@ def task23_grade_student(score):
     E: 30–39
     F: 0–29
     """
+    if score < 0 or score > 100:
+        print("Invalid score. Must be between 0 and 100.")
+        return None
+
+    if score >= 70:
+        grade = "A"
+    elif score >= 60:
+        grade = "B"
+    elif score >= 50:
+        grade = "C"
+    elif score >= 40:
+        grade = "D"
+    elif score >= 30:
+        grade = "E"
+    else:
+        grade = "F"
+
+task23_grade_student(85)
+task23_grade_student(45)
+task23_grade_student(20)
 
 
 # 24
@@ -293,9 +455,18 @@ def task24_swap_values(a, b):
     and returns them swapped.
     Example: swap_values(3, 7) → (7, 3)
     """
+    print(f"Before swap: a={a}, b={b}")
+    a, b = b, a
+    print(f"After swap: a={a}, b={b}")
+    return a, b
+
+task24_swap_values(3, 7)
+task24_swap_values("hello", "world")
 
 
 # 25
+counter = 0
+
 def task25_scope_counter():
     """
     Task 25:
@@ -304,6 +475,17 @@ def task25_scope_counter():
     the counter by 1 and print the current count.
     This demonstrates modifying global variables inside functions.
     """
+    global counter
+    counter += 1
+    print(f"Counter is now: {counter}")
+    return counter
+
+task25_scope_counter()
+task25_scope_counter()
+task25_scope_counter()
+task25_scope_counter()
+
+
 
 
 # ================================
